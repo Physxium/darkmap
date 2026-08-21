@@ -38,7 +38,7 @@ body {
 
 
 body {
-    padding-bottom: 90px;
+    padding-bottom: 0px;
 
     font-family:
         -apple-system,
@@ -893,74 +893,6 @@ footer {
     line-height: 1.65;
 }
 
-
-/* ==========================================================
-   Floating Support
-========================================================== */
-
-.floating-bar {
-    position: fixed;
-
-    left: 50%;
-    bottom: calc(14px + env(safe-area-inset-bottom));
-
-    transform: translateX(-50%);
-
-    width: min(260px, calc(100% - 40px));
-
-    padding: 4px;
-
-    background: rgba(44, 44, 46, 0.94);
-
-    border: 1px solid var(--line-strong);
-    border-radius: 14px;
-
-    box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.45);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    z-index: 2000;
-}
-
-
-.floating-link {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 10px 12px;
-
-    border-radius: 10px;
-
-    color: var(--text);
-
-    font-size: 12px;
-    font-weight: 650;
-
-    text-decoration: none;
-
-    white-space: nowrap;
-
-    transition:
-        background 0.15s ease,
-        transform 0.12s ease;
-}
-
-
-.floating-link:active {
-    transform: scale(0.97);
-}
-
-
-.floating-link.support {
-    background: var(--text);
-    color: var(--accent-text);
-}
-
-
 /* ==========================================================
    Responsive
 ========================================================== */
@@ -1156,19 +1088,6 @@ footer {
         font-size: 13px;
     }
 
-
-    .floating-bar {
-        width: min(240px, calc(100% - 32px));
-
-        bottom: calc(10px + env(safe-area-inset-bottom));
-    }
-
-
-    .floating-link {
-        padding: 10px 8px;
-
-        font-size: 11px;
-    }
 }
 
 

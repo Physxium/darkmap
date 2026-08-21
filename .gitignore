@@ -1,0 +1,13 @@
+# 원본 데이터
+raw/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

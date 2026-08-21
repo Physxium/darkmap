@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        속보일지도 | 대한민국 부패·범죄 지도
+    </title>
+
+    <meta name="description" content="대한민국 한 해 범죄 통계와 청렴도 평가를 지역별로 확인할 수 있는 지도">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="canonical" href="https://darkmap.pages.dev/">
+    
+    <meta property="og:type" content="website">
+    
+    <meta property="og:title" content="속보일지도 | 부패·범죄 지도">
+    
+    <meta property="og:description" content="대한민국 한 해 범죄 통계와 청렴도 평가를 지역별로 확인할 수 있는 지도">
+    
+    <meta property="og:url" content="https://darkmap.pages.dev/">
+</head>
+
+
+<body>
+
+    <main class="wrap">
+
+
+        <!-- ==================================================
+             Header
+        ================================================== -->
+
+        <header>
+
+            <h1>
+                속보일지도
+            </h1>
+
+            <p class="subtitle">
+                대한민국 한 해 범죄·청렴도 지도
+            </p>
+
+            <p class="developer">
+                Developed by
+
+                <a href="https://physxium.github.io/" target="_blank" rel="noopener noreferrer">
+                    Physxium (Han Gyeol Lee) 🔗
+                </a>
+            </p>
+
+        </header>
+
+
+        <!-- ==================================================
+             Controls
+        ================================================== -->
+
+        <section class="control-panel">
+
+
+            <!-- Main Mode -->
+
+            <div class="tabs">
+
+                <button type="button" class="tab-btn active" data-mode="crime">
+                    범죄
+                </button>
+
+                <button type="button" class="tab-btn" data-mode="integrity">
+                    청렴도
+                </button>
+
+            </div>
+
+
+            <!-- Region Search -->
+
+            <div class="search-wrap">
+
+                <input type="search" id="regionSearch" class="region-search" placeholder="지역 검색" autocomplete="off"
+                    aria-label="지역 검색">
+
+                <div class="search-results" id="searchResults" hidden></div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 Crime Controls
+            ================================================== -->
+
+            <div id="crimeControls">
+
+
+                <div class="crime-category-header">
+
+                    <div class="filter-label">
+                        범죄 유형
+                    </div>
+
+
+                    <div class="other-option" id="otherOption">
+
+                        <label class="switch-row">
+
+                            <input type="checkbox" id="includeOther">
+
+                            <span class="switch"></span>
+
+                            <span class="switch-label">
+                                기타 범죄 포함
+                            </span>
+
+                        </label>
+
+
+                        <button type="button" class="info-btn" id="otherInfoBtn" aria-label="기타 범죄 설명">
+                            ⓘ
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filters" id="crimeFilters"></div>
+
+
+                <div class="press-info" id="otherInfo" hidden></div>
+
+
+                <div class="crime-options">
+
+                    <div class="filter-label">
+                        표시 기준
+                    </div>
+
+
+                    <div class="metric-toggle" id="crimeMetricToggle">
+
+                        <button type="button" class="metric-btn active" data-metric="per_100k">
+                            인구 10만 명당
+                        </button>
+
+                        <button type="button" class="metric-btn" data-metric="count">
+                            발생건수
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 Integrity Controls
+            ================================================== -->
+
+            <div id="integrityControls" hidden>
+
+                <div class="integrity-header">
+
+                    <div class="filter-label">
+                        청렴도 지표
+                    </div>
+
+                    <button type="button" class="info-btn" id="integrityInfoBtn" aria-label="청렴도 지표 설명">
+                        ⓘ
+                    </button>
+
+                </div>
+
+
+                <div class="press-info" id="integrityInfo" hidden></div>
+
+
+                <div class="filters" id="integrityFilters"></div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ==================================================
+             Map
+        ================================================== -->
+
+        <section class="map-card">
+
+            <div id="map"></div>
+
+
+            <section class="detail-card" id="detailCard" hidden></section>
+
+        </section>
+
+
+        <!-- ==================================================
+             Sources
+        ================================================== -->
+
+        <footer id="dataSource">
+            데이터를 불러오는 중입니다.
+        </footer>
+
+    </main>
+
+
+    <!-- ==================================================
+         Floating Support
+    ================================================== -->
+
+    <nav class="floating-bar" aria-label="Support">
+
+        <a class="floating-link support" href="https://ctee.kr/place/physxium" target="_blank"
+            rel="noopener noreferrer">
+            유용했다면 ☕ 커피 후원
+        </a>
+
+    </nav>
+
+
+    <!-- ==================================================
+         Scripts
+    ================================================== -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="./app.js"></script>
+
+</body>
+
+</html>

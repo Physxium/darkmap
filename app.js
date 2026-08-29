@@ -16,6 +16,7 @@ const state = {
 
 let map;
 let geoLayer;
+let regionLabelLayer;
 
 let regionData = {};
 let metadata = null;
@@ -123,7 +124,6 @@ async function loadData() {
 // ============================================================
 // Map
 // ============================================================
-
 function initMap(
     geojson
 ) {
@@ -197,10 +197,39 @@ function initMap(
     );
 
 
+    /*
+        시군구 지명 표시용 레이어.
+        지도 polygon 위에 별도의 텍스트 marker를 올린다.
+    */
+
+    regionLabelLayer =
+        L.layerGroup().addTo(
+            map
+        );
+
+
+    /*
+        확대 또는 이동이 끝났을 때
+        현재 화면에 필요한 지명만 다시 그린다.
+    */
+
+    map.on(
+        "zoomend",
+        updateRegionLabels
+    );
+
+
+    map.on(
+        "moveend",
+        updateRegionLabels
+    );
+
+
     requestAnimationFrame(
         () => {
 
             map.invalidateSize();
+
 
             map.setView(
                 INITIAL_MAP_CENTER,
@@ -209,11 +238,253 @@ function initMap(
                     animate: false
                 }
             );
+
+
+            updateRegionLabels();
         }
     );
 }
+function updateRegionLabels() {
+
+    if (
+        !map ||
+        !regionLabelLayer
+    ) {
+        return;
+    }
 
 
+    regionLabelLayer.clearLayers();
+
+
+    const zoom =
+        map.getZoom();
+
+
+    /*
+        ==================================================
+        1. 전국 화면
+        광역시·도만 표시
+        ==================================================
+    */
+
+    if (zoom < 7.5) {
+
+        const provinceLabels = [
+
+            {
+                name: "서울특별시",
+                lat: 37.56,
+                lng: 126.98
+            },
+
+            {
+                name: "부산광역시",
+                lat: 35.18,
+                lng: 129.07
+            },
+
+            {
+                name: "대구광역시",
+                lat: 35.87,
+                lng: 128.60
+            },
+
+            {
+                name: "인천광역시",
+                lat: 37.46,
+                lng: 126.70
+            },
+
+            {
+                name: "광주광역시",
+                lat: 35.16,
+                lng: 126.85
+            },
+
+            {
+                name: "대전광역시",
+                lat: 36.35,
+                lng: 127.38
+            },
+
+            {
+                name: "울산광역시",
+                lat: 35.54,
+                lng: 129.31
+            },
+
+            {
+                name: "세종특별자치시",
+                lat: 36.48,
+                lng: 127.29
+            },
+
+            {
+                name: "경기도",
+                lat: 37.35,
+                lng: 127.15
+            },
+
+            {
+                name: "강원특별자치도",
+                lat: 37.72,
+                lng: 128.30
+            },
+
+            {
+                name: "충청북도",
+                lat: 36.80,
+                lng: 127.70
+            },
+
+            {
+                name: "충청남도",
+                lat: 36.55,
+                lng: 126.80
+            },
+
+            {
+                name: "전북특별자치도",
+                lat: 35.72,
+                lng: 127.15
+            },
+
+            {
+                name: "전라남도",
+                lat: 34.90,
+                lng: 126.95
+            },
+
+            {
+                name: "경상북도",
+                lat: 36.35,
+                lng: 128.85
+            },
+
+            {
+                name: "경상남도",
+                lat: 35.30,
+                lng: 128.20
+            },
+
+            {
+                name: "제주특별자치도",
+                lat: 33.38,
+                lng: 126.55
+            }
+        ];
+
+
+        provinceLabels.forEach(
+            province => {
+
+                L.marker(
+                    [
+                        province.lat,
+                        province.lng
+                    ],
+                    {
+                        interactive: false,
+
+                        icon: L.divIcon({
+                            className: "province-label",
+
+                            html:
+                                `<span>${province.name}</span>`,
+
+                            iconSize: null
+                        })
+                    }
+                ).addTo(
+                    regionLabelLayer
+                );
+            }
+        );
+
+
+        return;
+    }
+
+
+    /*
+        ==================================================
+        2. 확대 화면
+        시·군 / 구 표시
+        ==================================================
+    */
+
+    const visibleBounds =
+        map.getBounds();
+
+
+    regionLayers.forEach(
+        (
+            layer,
+            regionName
+        ) => {
+
+            const bounds =
+                layer.getBounds();
+
+
+            if (
+                !visibleBounds.intersects(
+                    bounds
+                )
+            ) {
+                return;
+            }
+
+
+            const shortName =
+                regionName
+                    .replace(
+                        /^(서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|충청북도|충청남도|전북특별자치도|전라남도|경상북도|경상남도|제주특별자치도)\s*/,
+                        ""
+                    );
+
+
+            /*
+                구는 더 확대했을 때만 표시
+            */
+
+            const isDistrict =
+                shortName.endsWith("구");
+
+
+            if (
+                isDistrict &&
+                zoom < 8.5
+            ) {
+                return;
+            }
+
+
+            const center =
+                bounds.getCenter();
+
+
+            L.marker(
+                center,
+                {
+                    interactive: false,
+
+                    icon: L.divIcon({
+                        className: "region-label",
+
+                        html:
+                            `<span>${shortName}</span>`,
+
+                        iconSize: null
+                    })
+                }
+            ).addTo(
+                regionLabelLayer
+            );
+        }
+    );
+}
 // ============================================================
 // Polygon Events
 // ============================================================
